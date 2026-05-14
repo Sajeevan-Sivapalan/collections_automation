@@ -1,0 +1,7 @@
+customer_name,customer_email,document_number,invoice_amount,issue_date,due_date,aging_days
+Everest Foods Inc,ar@everestfoodsinc.example.com,INV-2026-10118,8540.53,2026-01-14,2026-03-15,10
+Keystone Health Holdings,ar@keystonehealthholdings.example.com,INV-2026-10152,23479.09,2026-02-04,2026-03-15,10
+Pioneer Solutions Corp.,ar@pioneersolutionscorp.example.com,INV-2026-10178,15409.86,2026-02-28,2026-03-15,10
+Quantum Builders Ltd,ar@quantumbuildersltd.example.com,INV-2026-10185,4845.03,2026-02-25,2026-03-15,10
+Summit Logistics Pvt Ltd,ar@summitlogisticspvtltd.example.com,INV-2026-10200,15643.74,2026-02-06,2026-03-15,10
+Keystone Textiles Corp.,ar@keystonetextilescorp.example.com,INV-2026-10295,6883.57,2026-01-22,2026-03-15,10

@@ -1,0 +1,8 @@
+{
+  "to": "ar@lumenretailllc.example.com",
+  "subject": "Follow-up Required: Overdue Invoice INV-2026-10010 - Payment Due May 16, 2026",
+  "body": "DRAFT \u2014 AWAITING REVIEW\n==================================================\n\nDear Lumen Retail LLC,\n\nThis is a follow-up to our previous communication and a reminder regarding overdue invoice INV-2026-10010.\n\nOur records indicate that invoice INV-2026-10010 for the amount of $13,722.73, which was originally due on 19 March 2026, remains outstanding.\n\nWe appreciate your recent commitment to wire the full balance for this invoice on Friday, May 16, 2026. Please ensure that this payment is processed as promised on or before this date.\n\nShould you have already processed this payment, please disregard this reminder and accept our apologies. Kindly provide us with the transaction details for our records.\n\nIf you have any questions or require further assistance, please do not hesitate to contact our Accounts Receivable team directly.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\n\nAccounts Receivable Team",
+  "bucket": "first",
+  "document_number": "INV-2026-10010",
+  "human_review": true
+}

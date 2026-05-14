@@ -1,0 +1,6 @@
+customer_name,customer_email,document_number,invoice_amount,issue_date,due_date,aging_days
+Titan Health Holdings,ar@titanhealthholdings.example.com,INV-2026-10014,3228.33,2026-02-10,2026-03-17,8
+Cedar Solutions Corp.,ar@cedarsolutionscorp.example.com,INV-2026-10108,24359.46,2026-02-04,2026-03-17,8
+Everest Motors Pvt Ltd,ar@everestmotorspvtltd.example.com,INV-2026-10137,9375.54,2026-02-28,2026-03-17,8
+Golden Hardware Holdings,ar@goldenhardwareholdings.example.com,INV-2026-10199,22792.05,2026-02-28,2026-03-17,8
+River Solutions Co.,ar@riversolutionsco.example.com,INV-2026-10259,11810.58,2026-01-17,2026-03-17,8

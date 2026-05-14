@@ -1,0 +1,8 @@
+{
+  "to": "ar@ionbuildersllc.example.com",
+  "subject": "Action Required: Overdue Invoice INV-2026-10145 - PDF Attached for Ion Builders LLC",
+  "body": "DRAFT \u2014 AWAITING REVIEW\n==================================================\n\nDear Ion Builders LLC,\n\nThis email serves as a follow-up to our previous reminder regarding invoice INV-2026-10145, which is now overdue. We understand you recently requested a PDF copy of this invoice.\n\nAs requested, the PDF copy of invoice INV-2026-10145, for the amount of $4,272.98, is attached to this email for your records. This invoice was originally due on 19 March 2026.\n\nWe appreciate your commitment to schedule payment within 10 business days of receiving this copy. We kindly request you process this payment without delay to bring your account current.\n\nPlease confirm receipt of this email and the attached invoice. If you have any questions or require further assistance, please do not hesitate to contact us.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\nAccounts Receivable Team",
+  "bucket": "first",
+  "document_number": "INV-2026-10145",
+  "human_review": true
+}

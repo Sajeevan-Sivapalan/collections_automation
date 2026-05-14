@@ -1,0 +1,6 @@
+customer_name,customer_email,document_number,invoice_amount,issue_date,due_date,aging_days
+Titan Retail Ltd,ar@titanretailltd.example.com,INV-2026-10091,7972.4,2026-02-04,2026-03-18,7
+Everest Travel Co.,ar@everesttravelco.example.com,INV-2026-10134,7518.52,2026-03-02,2026-03-20,5
+Titan Foods Ltd,ar@titanfoodsltd.example.com,INV-2026-10136,6683.72,2026-01-26,2026-03-20,5
+Everest Travel Co.,ar@everesttravelco.example.com,INV-2026-10157,11099.23,2026-01-31,2026-03-18,7
+Nimbus Foods Pvt Ltd,ar@nimbusfoodspvtltd.example.com,INV-2026-10202,18485.44,2026-01-23,2026-03-16,9

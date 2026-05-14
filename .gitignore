@@ -41,7 +41,6 @@ htmlcov/
 .env.*.local
 
 # Project runtime outputs, logs, and docs folder (datasets, briefs, local notes)
-outputs/
 docs/
 collections_run.log
 *.log

@@ -1,0 +1,2 @@
+customer_name,customer_email,document_number,invoice_amount,issue_date,due_date,aging_days
+Everest Hardware LLC,ar@everesthardwarellc.example.com,INV-2026-10204,5341.65,2026-03-04,2026-03-21,4

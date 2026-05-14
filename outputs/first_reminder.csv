@@ -1,0 +1,3 @@
+customer_name,customer_email,document_number,invoice_amount,issue_date,due_date,aging_days
+Lumen Retail LLC,ar@lumenretailllc.example.com,INV-2026-10010,13722.73,2026-03-01,2026-03-19,6
+Ion Builders LLC,ar@ionbuildersllc.example.com,INV-2026-10145,4272.98,2026-02-23,2026-03-19,6
