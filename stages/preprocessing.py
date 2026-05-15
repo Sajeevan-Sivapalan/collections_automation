@@ -58,9 +58,20 @@ def _series_to_ar_dates(series: pd.Series) -> pd.Series:
     return out
 
 
-def load_and_preprocess() -> pd.DataFrame:
+def load_and_preprocess(
+    *,
+    excel_path: str | Path | None = None,
+    sheet_name: str | None = None,
+) -> pd.DataFrame:
     """
     Load the AR Excel sheet, normalize columns, and return overdue INV- rows only.
+
+    Parameters
+    ----------
+    excel_path : str | Path | None
+        Workbook path; defaults to ``EXCEL_FILE`` from config.
+    sheet_name : str | None
+        Sheet name; defaults to ``SHEET_NAME`` from config.
 
     Returns
     -------
@@ -72,13 +83,15 @@ def load_and_preprocess() -> pd.DataFrame:
     RuntimeError
         If the file cannot be read, required columns are missing, or conversion fails.
     """
+    path = Path(excel_path if excel_path is not None else EXCEL_FILE)
+    sheet = sheet_name if sheet_name is not None else SHEET_NAME
+
     try:
-        path = Path(EXCEL_FILE)
         if not path.is_file():
             raise FileNotFoundError(f"Excel file not found: {path.resolve()}")
 
-        logger.info(f"Loading Excel: {path.resolve()} (sheet={SHEET_NAME!r})")
-        df = pd.read_excel(path, sheet_name=SHEET_NAME, engine="openpyxl")
+        logger.info(f"Loading Excel: {path.resolve()} (sheet={sheet!r})")
+        df = pd.read_excel(path, sheet_name=sheet, engine="openpyxl")
         missing = [c for c in _RENAME_MAP if c not in df.columns]
         if missing:
             raise ValueError(f"Missing expected columns: {missing}")

@@ -1,7 +1,7 @@
 {
   "to": "ar@everesthardwarellc.example.com",
-  "subject": "Friendly Reminder: Invoice INV-2026-10204 Due Soon",
-  "body": "Dear Everest Hardware LLC,\n\nThis is a friendly reminder regarding Invoice INV-2026-10204 for the amount of $5,341.65, which is due on 21 March 2026.\n\nWe wanted to ensure you have this information readily available and provide ample time for processing.\n\nIf payment has already been made or scheduled, please disregard this email. Otherwise, kindly arrange for payment on or before the due date.\n\nShould you have any questions or require further assistance, please do not hesitate to contact us.\n\nThank you for your prompt attention to this matter.\n\nSincerely,\n\nAccounts Receivable Team",
+  "subject": "Friendly Reminder: Invoice INV-2026-10204 from [Your Company Name]",
+  "body": "Dear Everest Hardware LLC Team,\n\nThis is a friendly reminder regarding Invoice INV-2026-10204 for $5,341.65, which is due on 21 March 2026.\n\nWe wanted to ensure this invoice has been received and processed correctly on your end. As the due date is approaching, please let us know if the payment has already been initiated or if you require any further assistance from our side.\n\nIf you have any questions or need a copy of the invoice, please don't hesitate to reply to this email or contact us directly.\n\nThank you for your prompt attention to this matter. We appreciate your business!\n\nSincerely,\n\nAccounts Receivable Team",
   "bucket": "initial",
   "document_number": "INV-2026-10204",
   "human_review": false,

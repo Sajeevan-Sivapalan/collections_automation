@@ -70,6 +70,46 @@ python main.py
 
 Logging goes to the console and to `collections_run.log`.
 
+## Web upload (React + FastAPI)
+
+Upload an AR Excel file from the browser; `web_api.py` stores it under `uploads/<id>/` and runs the **full pipeline** (same as `python main.py`): preprocess, buckets, Gemini classification, and email/drafts.
+
+**Backend** (from project root, venv activated):
+
+```bash
+pip install -r requirements.txt
+python web_api.py
+```
+
+`python web_api.py` starts uvicorn with **reload excludes** for `outputs/`, `uploads/`, and `*.log` so you do not get endless `1 change detected` lines (those happen when `--reload` watches files the API itself writes).
+
+Prefer **`python web_api.py`** so logging config (pipeline + HTTP + file) is applied correctly.
+
+If you use the `uvicorn` CLI directly, pass the same log config and reload excludes (PowerShell example):
+
+```powershell
+uvicorn web_api:app --reload --host 0.0.0.0 --port 8000 --log-level info `
+  --reload-exclude "outputs/*" --reload-exclude "uploads/*" --reload-exclude "*.log"
+```
+
+Note: bare `uvicorn --reload` without excludes may hide pipeline logs behind reload spam; use `python web_api.py`.
+
+Pipeline logs (preprocess, bucket CSVs) use the same format as `main.py` and go to the **terminal** and **`collections_run.log`** (append mode for API runs).
+
+**Frontend** (separate terminal):
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open **http://localhost:5173**. Vite proxies `/api` to port 8000. Use **Upload & run pipeline** (`POST /api/upload-and-process`). Large files can take many minutes (Gemini per invoice); keep the browser tab open.
+
+Outputs: bucket CSVs + `outputs/action_log.csv` + `outputs/action_log_journal.jsonl` + drafts under `outputs/drafts/`.
+
+Optional env: `UPLOAD_DIR`, `CORS_ORIGINS`.
+
 **Troubleshooting Gemini**
 
 - **`404` / model not found:** Google changes valid model ids. This repo defaults to `gemini-2.0-flash` in `config.py`. Override with `GEMINI_MODEL` in `.env` using a name from the [official model list](https://ai.google.dev/gemini-api/docs/models).

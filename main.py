@@ -222,30 +222,61 @@ def _ignored_bucket_row(row: pd.Series) -> dict:
     }
 
 
-def main() -> None:
-    """Run the full AR collections pipeline end-to-end."""
-    logging.basicConfig(
-        level=logging.INFO,
-        format="%(asctime)s | %(levelname)s | %(message)s",
-        handlers=[
-            logging.FileHandler(LOG_FILE, mode="w", encoding="utf-8"),
-            logging.StreamHandler(),
-        ],
-        force=True,
-    )
+def run_pipeline(
+    *,
+    excel_path: str | Path | None = None,
+    setup_logging: bool = True,
+    log_file_mode: str = "a",
+) -> dict[str, object]:
+    """
+    Run preprocess → buckets → replies/classify → decision → email for all rows.
+
+    Parameters
+    ----------
+    excel_path : str | Path | None
+        Workbook to load; defaults to ``EXCEL_FILE`` from config.
+    setup_logging : bool
+        If True, configure root logging (CLI). Web API sets False when logging is already set.
+    log_file_mode : str
+        ``"a"`` append (API) or ``"w"`` truncate (CLI ``main()``).
+
+    Returns
+    -------
+    dict
+        Summary with pipeline_run_id, row counts, and action value counts.
+    """
+    if setup_logging:
+        logging.basicConfig(
+            level=logging.INFO,
+            format="%(asctime)s | %(levelname)s | %(message)s",
+            handlers=[
+                logging.FileHandler(LOG_FILE, mode=log_file_mode, encoding="utf-8"),
+                logging.StreamHandler(),
+            ],
+            force=True,
+        )
 
     Path(OUTPUT_DIR).mkdir(parents=True, exist_ok=True)
     Path(DRAFTS_DIR).mkdir(parents=True, exist_ok=True)
 
+    source = Path(excel_path) if excel_path is not None else Path(EXCEL_FILE)
     pipeline_run_id = str(uuid.uuid4())
     logging.info(f"Pipeline run id: {pipeline_run_id}")
     logging.info(
-        f"Config: excel={EXCEL_FILE} | TEST_MODE={TEST_MODE} | GEMINI_MODEL={GEMINI_MODEL} | "
+        f"Config: excel={source} | TEST_MODE={TEST_MODE} | GEMINI_MODEL={GEMINI_MODEL} | "
         f"GEMINI_API_KEY={'set' if bool(GEMINI_API_KEY) else 'MISSING'}"
     )
 
-    df = load_and_preprocess()
+    df = load_and_preprocess(excel_path=source)
     logging.info(f"Preprocessing complete - {len(df)} eligible overdue invoice row(s).")
+
+    preview_rows: list[dict] = []
+    if not df.empty:
+        sample = df.head(10).copy()
+        for col in ("issue_date", "due_date"):
+            if col in sample.columns:
+                sample[col] = pd.to_datetime(sample[col]).dt.date.astype(str)
+        preview_rows = sample.to_dict(orient="records")
 
     buckets = split_into_buckets(df)
     actionable_total = sum(len(buckets[b]) for b in _ACTIONABLE_BUCKETS)
@@ -362,22 +393,48 @@ def main() -> None:
             resume_skip_ignored,
         )
 
+    action_counts: dict[str, int] = {}
+    if action_rows:
+        action_counts = (
+            pd.DataFrame(action_rows)["action"]
+            .fillna("unknown")
+            .value_counts()
+            .astype(int)
+            .to_dict()
+        )
+
+    bucket_counts = {name: len(buckets[name]) for name in buckets}
+
+    summary: dict[str, object] = {
+        "pipeline_run_id": pipeline_run_id,
+        "excel_path": str(source.resolve()),
+        "rows_preprocessed": len(df),
+        "preview": preview_rows,
+        "buckets": bucket_counts,
+        "action_counts": action_counts,
+        "total_action_rows": len(action_rows),
+        "action_log_csv": str(Path(OUTPUT_DIR) / "action_log.csv"),
+        "resume_skipped_actionable": resume_skip_actionable,
+        "resume_skipped_ignored": resume_skip_ignored,
+    }
+    return summary
+
+
+def main() -> None:
+    """Run the full AR collections pipeline end-to-end (CLI)."""
+    summary = run_pipeline(setup_logging=True, log_file_mode="w")
+
     print("\n=== Collections run summary ===")
-    if not action_rows:
+    if summary["total_action_rows"] == 0:
         print("(no rows)")
         print("\nTotal invoices in action log: 0")
         return
 
-    summary_df = pd.DataFrame(action_rows)
-    counts = (
-        summary_df["action"]
-        .fillna("unknown")
-        .value_counts()
-        .rename_axis("action")
-        .reset_index(name="count")
-    )
-    print(counts.to_string(index=False))
-    print(f"\nTotal invoices in action log: {len(action_rows)}")
+    counts = summary["action_counts"]
+    if isinstance(counts, dict):
+        for action, count in sorted(counts.items()):
+            print(f"{action}    {count}")
+    print(f"\nTotal invoices in action log: {summary['total_action_rows']}")
 
 
 if __name__ == "__main__":

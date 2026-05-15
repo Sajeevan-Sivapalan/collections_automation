@@ -23,9 +23,10 @@ TEST_MODE = True  # Never sends real emails when True
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 # Model id must match the Gemini API (see https://ai.google.dev/gemini-api/docs/models).
 # Legacy names like gemini-1.5-flash often return 404 on current API versions.
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.0-flash").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
 EXCEL_FILE = "docs/synthetic_customer_ar_data.xlsx"
 SHEET_NAME = "AR_Data"
+UPLOAD_DIR = os.environ.get("UPLOAD_DIR", "uploads")
 OUTPUT_DIR = "outputs"
 DRAFTS_DIR = "outputs/drafts"
 LOG_FILE = "collections_run.log"

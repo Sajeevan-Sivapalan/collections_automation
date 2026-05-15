@@ -42,8 +42,13 @@ htmlcov/
 
 # Project runtime outputs, logs, and docs folder (datasets, briefs, local notes)
 docs/
+uploads/
 collections_run.log
 *.log
+
+# Web UI
+frontend/node_modules/
+frontend/dist/
 
 # OS
 .DS_Store
