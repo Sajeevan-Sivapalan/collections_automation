@@ -45,6 +45,13 @@ GEMINI_MIN_INTERVAL_SEC = float(os.environ.get("GEMINI_MIN_INTERVAL_SEC", "6.0")
 GEMINI_MAX_RETRIES = int(os.environ.get("GEMINI_MAX_RETRIES", "6"))
 GEMINI_RETRY_BASE_DELAY_SEC = float(os.environ.get("GEMINI_RETRY_BASE_DELAY_SEC", "4.0"))
 
+# Circuit breaker: after this many consecutive transient Gemini failures, fail fast
+# until GEMINI_CIRCUIT_RECOVERY_SEC elapses (see stages/gemini_circuit_breaker.py).
+# Set to 0 to disable.
+_GEMINI_CB_THRESH_RAW = os.environ.get("GEMINI_CIRCUIT_FAILURE_THRESHOLD", "5").strip()
+GEMINI_CIRCUIT_FAILURE_THRESHOLD = max(0, int(_GEMINI_CB_THRESH_RAW))
+GEMINI_CIRCUIT_RECOVERY_SEC = float(os.environ.get("GEMINI_CIRCUIT_RECOVERY_SEC", "120.0"))
+
 # SMTP send retries (new connection each attempt in email_generator)
 SMTP_MAX_RETRIES = int(os.environ.get("SMTP_MAX_RETRIES", "2"))
 SMTP_RETRY_BASE_DELAY_SEC = float(os.environ.get("SMTP_RETRY_BASE_DELAY_SEC", "1.0"))

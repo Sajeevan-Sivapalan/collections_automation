@@ -48,7 +48,7 @@ from config import (
     TEST_MODE,
 )
 from mock_gmail_data import get_mock_replies
-from stages.retry_utils import retry_transient
+from stages.gemini_circuit_breaker import gemini_retry_transient
 
 logger = logging.getLogger(__name__)
 
@@ -274,7 +274,7 @@ Return a JSON object with these keys:
         return model.generate_content(prompt)
 
     try:
-        response = retry_transient(
+        response = gemini_retry_transient(
             _do_generate,
             max_attempts=GEMINI_MAX_RETRIES,
             base_delay_sec=GEMINI_RETRY_BASE_DELAY_SEC,
